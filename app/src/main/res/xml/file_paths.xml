@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <files-path
+        name="complaint_exports"
+        path="exports/" />
+    <files-path
+        name="private_vault_preview"
+        path="vault_preview/" />
+</paths>

@@ -1,0 +1,416 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Minimal consumer profile preferences with data minimization (no sensitive government IDs or credentials).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document path owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name (1 to 80 characters)."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["en", "hi", "gu"],
+          "description": "UI language preference."
+        },
+        "privacyConsentAccepted": {
+          "type": "boolean",
+          "description": "Whether the user acknowledged the independent-tool disclaimer and privacy notice."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "preferredLanguage", "privacyConsentAccepted", "createdAt", "updatedAt"]
+    },
+    "RefundCase": {
+      "title": "RefundCase",
+      "description": "Consumer online-shopping refund or grievance case with exact integer paise currency.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "orderReference": {
+          "type": "string",
+          "description": "Optional order reference number (0 to 80 characters)."
+        },
+        "platformName": {
+          "type": "string",
+          "description": "Shopping marketplace or platform name (1 to 80 characters)."
+        },
+        "sellerName": {
+          "type": "string",
+          "description": "Optional seller name (0 to 100 characters)."
+        },
+        "productName": {
+          "type": "string",
+          "description": "Ordered product or service name (1 to 120 characters)."
+        },
+        "orderAmountPaise": {
+          "type": "integer",
+          "description": "Non-negative integer order amount in paise (no floats)."
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["INR"],
+          "description": "Currency code (INR)."
+        },
+        "issueType": {
+          "type": "string",
+          "enum": ["refund_pending", "damaged_item", "wrong_item", "missing_item", "cancellation", "return_issue", "other"],
+          "description": "Controlled case issue category."
+        },
+        "description": {
+          "type": "string",
+          "description": "Factual user description of the issue (1 to 2000 characters)."
+        },
+        "complaintReference": {
+          "type": "string",
+          "description": "Optional support ticket or grievance ID (0 to 100 characters)."
+        },
+        "purchaseDate": {
+          "type": "string",
+          "description": "Optional purchase date in YYYY-MM-DD format."
+        },
+        "complaintDate": {
+          "type": "string",
+          "description": "Optional complaint date in YYYY-MM-DD format."
+        },
+        "expectedRefundDate": {
+          "type": "string",
+          "description": "Optional promised refund date in YYYY-MM-DD format."
+        },
+        "complainantName": {
+          "type": "string",
+          "description": "Optional complainant full name for official complaint filing (0 to 80 characters)."
+        },
+        "complainantContact": {
+          "type": "string",
+          "description": "Optional complainant email or phone contact for follow-up (0 to 100 characters)."
+        },
+        "complainantCityState": {
+          "type": "string",
+          "description": "Optional city and state for consumer commission jurisdiction (0 to 80 characters)."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["upi", "credit_card", "debit_card", "net_banking", "wallet", "cod", "emi", "other"],
+          "description": "Optional controlled payment method category."
+        },
+        "transactionReference": {
+          "type": "string",
+          "description": "Optional UTR, bank reference, or payment transaction ID (0 to 80 characters)."
+        },
+        "targetGrievanceRoute": {
+          "type": "string",
+          "enum": ["seller_support", "nch", "edaakhil", "rbi_cms", "npci_upi", "cybercrime", "pgportal", "irdai", "sebi_scores", "airsewa", "railmadad"],
+          "description": "Optional selected grievance portal or escalation route."
+        },
+        "desiredResolution": {
+          "type": "string",
+          "enum": ["full_refund", "partial_refund", "replacement", "cancellation_refund", "chargeback", "written_clarification"],
+          "description": "Optional controlled desired resolution."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "submitted", "awaiting_response", "follow_up_due", "escalation_considered", "resolved", "closed"],
+          "description": "User-controlled case lifecycle status."
+        },
+        "resolvedAmountPaise": {
+          "type": "integer",
+          "description": "Optional resolved refund amount in paise."
+        },
+        "archived": {
+          "type": "boolean",
+          "description": "Whether the case is archived."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated creation timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated update timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "platformName", "productName", "orderAmountPaise", "currency", "issueType", "description", "status", "archived", "createdAt", "updatedAt"]
+    },
+    "CaseEvent": {
+      "title": "CaseEvent",
+      "description": "Append-only chronological timeline entry for a refund case.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "caseId": {
+          "type": "string",
+          "description": "Parent refund case ID."
+        },
+        "eventType": {
+          "type": "string",
+          "enum": ["order_placed", "issue_reported", "seller_contacted", "ticket_logged", "evidence_added", "escalation", "refund_received", "status_change", "correction", "note"],
+          "description": "Controlled timeline event category."
+        },
+        "title": {
+          "type": "string",
+          "description": "Event headline (1 to 120 characters)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional event notes (0 to 1000 characters)."
+        },
+        "eventDate": {
+          "type": "string",
+          "description": "Event date in YYYY-MM-DD format."
+        },
+        "dateSource": {
+          "type": "string",
+          "enum": ["user_entered", "system_recorded"],
+          "description": "Indicates whether date was user-entered or system-recorded."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated creation timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "caseId", "eventType", "title", "eventDate", "dateSource", "createdAt"]
+    },
+    "EvidenceFile": {
+      "title": "EvidenceFile",
+      "description": "Metadata record for a private on-device evidence file with magic-bytes MIME verification and SHA-256 checksum.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "caseId": {
+          "type": "string",
+          "description": "Parent refund case ID."
+        },
+        "storagePath": {
+          "type": "string",
+          "description": "Private app-scoped storage relative path (never a public URL)."
+        },
+        "originalFilename": {
+          "type": "string",
+          "description": "Sanitized original filename (1 to 120 characters)."
+        },
+        "detectedMimeType": {
+          "type": "string",
+          "enum": ["application/pdf", "image/jpeg", "image/png", "image/webp"],
+          "description": "Magic-bytes verified MIME type."
+        },
+        "fileSizeBytes": {
+          "type": "integer",
+          "description": "Verified file size in bytes (1 to 5242880)."
+        },
+        "sha256Checksum": {
+          "type": "string",
+          "description": "64-character lowercase hex SHA-256 integrity hash."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated creation timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "caseId", "storagePath", "originalFilename", "detectedMimeType", "fileSizeBytes", "sha256Checksum", "createdAt"]
+    },
+    "CaseReminder": {
+      "title": "CaseReminder",
+      "description": "User-scheduled follow-up reminder linked to a refund case.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "caseId": {
+          "type": "string",
+          "description": "Associated refund case ID."
+        },
+        "caseTitle": {
+          "type": "string",
+          "description": "Denormalized case summary for display."
+        },
+        "dueDateIso": {
+          "type": "string",
+          "description": "Reminder due date in YYYY-MM-DD format."
+        },
+        "message": {
+          "type": "string",
+          "description": "Reminder note (1 to 240 characters)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "acknowledged", "cancelled"],
+          "description": "Controlled reminder status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated creation timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated update timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "caseId", "caseTitle", "dueDateIso", "message", "status", "createdAt", "updatedAt"]
+    },
+    "ComplaintDocument": {
+      "title": "ComplaintDocument",
+      "description": "User-reviewed factual complaint draft and exported PDF metadata.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "caseId": {
+          "type": "string",
+          "description": "Associated refund case ID."
+        },
+        "templateVersion": {
+          "type": "string",
+          "description": "Complaint template version (e.g., v1.0)."
+        },
+        "draftTitle": {
+          "type": "string",
+          "description": "Draft subject headline (1 to 140 characters)."
+        },
+        "draftBody": {
+          "type": "string",
+          "description": "User-edited factual complaint text (1 to 8000 characters)."
+        },
+        "localPdfPath": {
+          "type": "string",
+          "description": "Optional app-private exported PDF relative path."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated creation timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated update timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "caseId", "templateVersion", "draftTitle", "draftBody", "createdAt", "updatedAt"]
+    },
+    "SecurityAuditLog": {
+      "title": "SecurityAuditLog",
+      "description": "Append-only operational audit record containing zero PII or document contents.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "action": {
+          "type": "string",
+          "enum": ["case_created", "case_closed", "case_deleted", "evidence_added", "evidence_deleted", "pdf_generated", "data_exported", "account_deletion_requested"],
+          "description": "Controlled operational audit event."
+        },
+        "resourceId": {
+          "type": "string",
+          "description": "Opaque target document ID."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated creation timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "action", "resourceId", "createdAt"]
+    },
+    "SupportMessage": {
+      "title": "SupportMessage",
+      "description": "Owner-only customer support inquiry or ticket message persisted for authenticated users.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "senderRole": {
+          "type": "string",
+          "enum": ["user", "support_guide"],
+          "description": "Message author role."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["general_help", "grievance_guidance", "privacy_data", "technical_issue", "account_help"],
+          "description": "Support topic category."
+        },
+        "message": {
+          "type": "string",
+          "description": "Sanitized message text (1 to 1000 characters)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated creation timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "senderRole", "category", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only consumer profile preferences."
+    },
+    "/users/{userId}/cases/{caseId}": {
+      "schema": { "$ref": "#/entities/RefundCase" },
+      "description": "Owner-only refund and consumer grievance cases."
+    },
+    "/users/{userId}/cases/{caseId}/events/{eventId}": {
+      "schema": { "$ref": "#/entities/CaseEvent" },
+      "description": "Append-only timeline events belonging to a refund case."
+    },
+    "/users/{userId}/cases/{caseId}/evidence/{evidenceId}": {
+      "schema": { "$ref": "#/entities/EvidenceFile" },
+      "description": "Private evidence file metadata belonging to a refund case."
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/CaseReminder" },
+      "description": "Owner-only follow-up reminders linked to refund cases."
+    },
+    "/users/{userId}/documents/{documentId}": {
+      "schema": { "$ref": "#/entities/ComplaintDocument" },
+      "description": "Owner-only factual complaint drafts and PDF export records."
+    },
+    "/users/{userId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/SecurityAuditLog" },
+      "description": "Owner-only redacted operational audit trail."
+    },
+    "/users/{userId}/supportMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/SupportMessage" },
+      "description": "Owner-only customer support chat messages and tickets."
+    }
+  }
+}

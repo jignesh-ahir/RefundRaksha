@@ -1,0 +1,6 @@
+{
+  "name": "RefundRaksha",
+  "description": "Independent consumer refund case organizer, private evidence vault, reminder tracker, and factual complaint PDF generator for India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
